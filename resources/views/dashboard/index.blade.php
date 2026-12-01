@@ -25,15 +25,30 @@
             $alarmAktif = $perangkat->status_alarm === 'bahaya';
         @endphp
 
-        <!-- alarm keamanan -->
+        <!-- alarm keamanan & status brankas -->
         <div class="row g-4 mb-4">
             <div class="col-md-6">
                 <div class="card card-box shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="text-muted small mb-2">Alarm Keamanan</div>
-                        <h2 class="fw-bold mb-3 {{ $alarmAktif ? 'warna-bahaya' : '' }}">
-                            {{ $alarmAktif ? 'AKTIF' : 'Nonaktif' }}
-                        </h2>
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <div class="text-muted small">Alarm Keamanan</div>
+
+                                @if ($alarmAktif)
+                                    <form action="{{ route('dashboard.reset-alarm') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm btn-matikan-alarm">
+                                            Matikan Alarm
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
+
+                            <h2 class="fw-bold mb-3 {{ $alarmAktif ? 'warna-bahaya' : '' }}">
+                                {{ $alarmAktif ? 'AKTIF' : 'Nonaktif' }}
+                            </h2>
+                        </div>
+
                         <div class="d-flex justify-content-between small text-muted">
                             <span>Buzzer</span>
                             <span>• {{ $alarmAktif ? 'Berbunyi' : 'Kondisi Normal' }}</span>
@@ -44,11 +59,14 @@
 
             <div class="col-md-6">
                 <div class="card card-box shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <div class="text-muted small mb-2">Status Brankas</div>
-                        <h2 class="fw-bold mb-3 {{ $terbuka ? 'warna-peringatan' : '' }}">
-                            {{ $terbuka ? 'Terbuka' : 'Terkunci' }}
-                        </h2>
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="text-muted small mb-2">Status Brankas</div>
+                            <h2 class="fw-bold mb-3 {{ $terbuka ? 'warna-peringatan' : '' }}">
+                                {{ $terbuka ? 'Terbuka' : 'Terkunci' }}
+                            </h2>
+                        </div>
+
                         <div class="small text-muted">
                             Pintu brankas {{ $terbuka ? 'sedang terbuka' : 'dalam kondisi terkunci' }}
                         </div>
@@ -64,8 +82,15 @@
 
                 <div class="row align-items-center g-4">
                     <div class="col-md-6 text-center">
-                        <img src="{{ asset('assets/brankas.png') }}" alt="Brankas" class="logo-brankas img-fluid">
-                        <div class="fw-semibold mt-2">{{ $perangkat->nama_brankas }}</div>
+                        <img src="{{ asset($terbuka ? 'assets/brankas-hijau.png' : 'assets/brankas-hitam.png') }}" 
+                             alt="Status Brankas" 
+                             class="logo-brankas img-fluid transition-all"
+                             style="transition: all 0.3s ease;">
+                        <div class="fw-semibold mt-2">
+                            {{ $perangkat->nama_brankas }} 
+                            <span class="small {{ $terbuka ? 'text-success' : 'text-muted' }}">
+                            </span>
+                        </div>
                     </div>
 
                     <div class="col-md-6 text-center kolom-koneksi">
