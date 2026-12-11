@@ -50,3 +50,18 @@
         .logo-brankas { height: 120px; width: auto; }
 
         .kolom-koneksi { border-left: 1px solid var(--abu-biru); }
+
+        .btn-matikan-alarm {
+        background: var(--merah);
+        color: var(--putih);
+        border: 1px solid var(--merah);
+        border-radius: 8px;
+        font-weight: 600;
+        padding: .35rem .85rem;
+        }
+        
+        .btn-matikan-alarm:hover {
+            background: #8c1d18;
+            border-color: #8c1d18;
+            color: var(--putih);
+        }
